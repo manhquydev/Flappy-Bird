@@ -1,21 +1,28 @@
 param(
-    [string]$PythonCommand = "py -3.10"
+    [string]$PythonLauncher = "py",
+    [string]$PythonVersion = "3.10"
 )
 
 $ErrorActionPreference = "Stop"
 
+function Invoke-PythonLauncher {
+    param([string[]]$Args)
+    & $PythonLauncher "-$PythonVersion" @Args
+    if ($LASTEXITCODE -ne 0) {
+        throw "Cannot run Python $PythonVersion via '$PythonLauncher'. Install Python $PythonVersion, then retry."
+    }
+}
+
 Write-Host "[0/4] Checking Python command..."
-try {
-    Invoke-Expression "$PythonCommand --version" | Out-Null
-}
-catch {
-    throw "Cannot run '$PythonCommand'. Install Python 3.10, then retry."
-}
+Invoke-PythonLauncher @("--version")
 
 Write-Host "[1/4] Creating virtual environment (.venv) with Python 3.10..."
-Invoke-Expression "$PythonCommand -m venv .venv"
+Invoke-PythonLauncher @("-m", "venv", ".venv")
 
 $Py = ".\.venv\Scripts\python.exe"
+if (-not (Test-Path $Py)) {
+    throw "Virtual environment creation failed. Missing $Py"
+}
 
 Write-Host "[2/4] Upgrading pip..."
 & $Py -m pip install --upgrade pip
