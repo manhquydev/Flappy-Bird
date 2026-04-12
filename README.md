@@ -60,6 +60,27 @@ Output app folder:
 dist/FlappyBirdGesture/FlappyBirdGesture.exe
 ```
 
+## Release Pipeline (Recommended Before Sharing)
+
+Run full release flow:
+
+```powershell
+.\scripts\build-release-all.ps1
+```
+
+Useful flags:
+
+```powershell
+.\scripts\build-release-all.ps1 -SkipExe
+.\scripts\build-release-all.ps1 -PythonVersion 3.10 -AppName FlappyBirdGesture
+```
+
+Validate latest source zip:
+
+```powershell
+.\scripts\validate-source-package.ps1
+```
+
 ## Verification Checklist (Before Sharing Build)
 
 - Launch game and confirm FPS >= 55 during active gesture tracking
@@ -68,6 +89,8 @@ dist/FlappyBirdGesture/FlappyBirdGesture.exe
 - Confirm jump triggers only on closed -> open transition
 - Confirm Spacebar fallback works with webcam disabled
 - Confirm game-over reset works by open hand and by Space
+- Validate source zip extraction and required files via `validate-source-package.ps1`
+- For Windows EXE build, run `dist/FlappyBirdGesture/FlappyBirdGesture.exe` on a clean target machine
 
 ## Notes & Fallbacks
 
