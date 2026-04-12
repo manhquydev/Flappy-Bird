@@ -6,6 +6,24 @@
 - Webcam (for gesture mode)
 - Windows/macOS/Linux desktop with display and audio support
 
+## Python 3.10 Setup Notes (Windows)
+
+Some packaging scripts call `py -3.10`. On a new machine, ensure:
+
+```powershell
+py -3.10 --version
+```
+
+If this fails:
+
+1. Install Python 3.10 (official installer from python.org, or Scoop package `python310`)
+2. Reopen terminal and re-run `py -3.10 --version`
+3. If installed via Scoop and still not detected by `py`, run:
+
+```powershell
+reg import "$env:USERPROFILE\scoop\apps\python310\current\install-pep-514.reg"
+```
+
 ## Quick Start (Windows)
 
 ```powershell
@@ -59,6 +77,8 @@ Output app folder:
 ```text
 dist/FlappyBirdGesture/FlappyBirdGesture.exe
 ```
+
+If launching EXE fails with missing runtime DLL errors on a clean PC, install Microsoft Visual C++ Redistributable (x64, 2015-2022).
 
 ## Release Pipeline (Recommended Before Sharing)
 

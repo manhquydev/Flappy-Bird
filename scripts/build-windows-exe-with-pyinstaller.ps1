@@ -7,19 +7,26 @@ param(
 $ErrorActionPreference = "Stop"
 
 function Invoke-PythonLauncher {
-    param([string[]]$Args)
-    & $PythonLauncher "-$PythonVersion" @Args
+    param([string[]]$PythonArgs)
+    & $PythonLauncher "-$PythonVersion" @PythonArgs
     if ($LASTEXITCODE -ne 0) {
         throw "Cannot run Python $PythonVersion via '$PythonLauncher'. Install Python $PythonVersion, then retry."
     }
 }
 
 Write-Host "[0/6] Checking Python command..."
-Invoke-PythonLauncher @("--version")
+Invoke-PythonLauncher -PythonArgs @("--version")
 
 Write-Host "[1/6] Creating or updating virtual environment..."
+if (Test-Path ".venv\Scripts\python.exe") {
+    $existingVersion = & ".\.venv\Scripts\python.exe" -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')"
+    if ($LASTEXITCODE -ne 0 -or $existingVersion.Trim() -ne $PythonVersion) {
+        Write-Host "Existing .venv Python version '$existingVersion' does not match required '$PythonVersion'. Recreating .venv..."
+        Remove-Item -Recurse -Force ".venv"
+    }
+}
 if (-not (Test-Path ".venv")) {
-    Invoke-PythonLauncher @("-m", "venv", ".venv")
+    Invoke-PythonLauncher -PythonArgs @("-m", "venv", ".venv")
 }
 $Py = ".\.venv\Scripts\python.exe"
 if (-not (Test-Path $Py)) {
