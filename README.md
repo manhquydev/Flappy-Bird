@@ -48,9 +48,23 @@ python main.py
 
 ## Controls & Gesture Rules
 
-- Gesture jump: fist (0-1 fingers) -> open hand (4-5 fingers), stable 3 frames
-- Jump cooldown: 0.3s
+- Default gesture jump: pinch-release (thumb + index close -> open), stable 2 frames
+- Legacy gesture jump: fist (0-1 fingers) -> open hand (4-5 fingers), profile-dependent smoothing/debounce (`gesture_mode="fist_open"`)
+- Jump cooldown: 0.14s (`high_end`), 0.18s (`low_end`)
+- Game over reset: open hand hold 0.6s (or press Space)
 - Spacebar fallback: jump/start/reset without webcam
+
+## Playability Profiles
+
+Switch in [`flappy_bird_game/settings.py`](flappy_bird_game/settings.py):
+
+- `playability_profile="high_end"` (default): faster response for stable 30-60 FPS webcams
+- `playability_profile="low_end"`: stronger smoothing/debounce for noisy/low-FPS webcams
+
+Typical behavior:
+
+- `high_end`: transition `2`, pinch transition `2`, smoothing `5`, cooldown `0.14`, hand-loss grace `0.22`
+- `low_end`: transition `3`, pinch transition `3`, smoothing `7`, cooldown `0.18`, hand-loss grace `0.32`
 
 ## Distribution For Other Machines
 
@@ -106,9 +120,9 @@ Validate latest source zip:
 - Launch game and confirm FPS >= 55 during active gesture tracking
 - Confirm webcam preview appears top-right at 200x150
 - Confirm skeleton and finger count render on preview
-- Confirm jump triggers only on closed -> open transition
+- Confirm jump triggers reliably on pinch-release (or closed -> open in legacy mode)
 - Confirm Spacebar fallback works with webcam disabled
-- Confirm game-over reset works by open hand and by Space
+- Confirm game-over reset works by open-hand hold and by Space
 - Validate source zip extraction and required files via `validate-source-package.ps1`
 - For Windows EXE build, run `dist/FlappyBirdGesture/FlappyBirdGesture.exe` on a clean target machine
 

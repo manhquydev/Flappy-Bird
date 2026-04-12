@@ -23,11 +23,19 @@ class GameConfig:
 
 @dataclass(frozen=True)
 class GestureConfig:
+    playability_profile: str = "high_end"  # high_end | low_end
+    gesture_mode: str = "pinch_release"  # pinch_release | fist_open
     cam_width: int = 256
     cam_height: int = 192
     transition_frames: int = 3
-    jump_cooldown_sec: float = 0.3
+    pinch_transition_frames: int = 2
+    neutral_grace_frames: int = 2
+    finger_smoothing_window: int = 5
+    jump_cooldown_sec: float = 0.14
+    reset_open_hold_sec: float = 0.6
+    lost_hand_grace_sec: float = 0.22
+    pinch_close_threshold: float = 0.045
+    pinch_open_threshold: float = 0.065
     max_hands: int = 1
     min_detection_confidence: float = 0.6
     min_tracking_confidence: float = 0.5
-

@@ -77,6 +77,7 @@ class FlappyGestureGame:
         self.state = "game_over"
         self.best = max(self.best, self.score)
         self.game_over_t = time.perf_counter()
+        self.gesture.reset_reset_hold_state()
 
     def _check_collision(self) -> bool:
         bird_surface, bird_rect = self.bird.get_surface_and_rect()
@@ -129,13 +130,13 @@ class FlappyGestureGame:
             pygame.draw.rect(self.screen, (32, 34, 45), preview_box)
             label = "Webcam unavailable"
         self.screen.blit(self.tiny_font.render(label, True, (230, 236, 244)), (preview_box.x, preview_box.bottom + 8))
-        guide = "Jump: fist->open (3f), cooldown 0.3s | Space fallback"
+        guide = "Jump: pinch-release (default) or fist->open | Space fallback"
         self.screen.blit(self.tiny_font.render(guide, True, (245, 245, 245)), (12, self.cfg.screen_height - 26))
 
         if self.state == "ready":
-            self._draw_overlay("Flappy Bird Gesture", "Open your hand after a fist, or press SPACE")
+            self._draw_overlay("Flappy Bird Gesture", "Pinch-release to jump, open-hold to reset, or SPACE")
         if self.state == "game_over":
-            self._draw_overlay("Game Over", f"Score {self.score} | Best {self.best} | Open hand or SPACE to reset")
+            self._draw_overlay("Game Over", f"Score {self.score} | Best {self.best} | Open-hold or SPACE to reset")
 
     def run(self) -> None:
         running = True
@@ -159,8 +160,11 @@ class FlappyGestureGame:
                     self.bird.jump()
                     self.flap_sound.play()
             if self.state == "game_over":
-                can_reset = time.perf_counter() - self.game_over_t > 0.3
-                if can_reset and (space_pressed or self.gesture.is_open()):
+                can_reset = time.perf_counter() - self.game_over_t > 0.5
+                reset_input = space_pressed
+                if can_reset:
+                    reset_input = reset_input or self.gesture.poll_reset()
+                if can_reset and reset_input:
                     self._reset_to_ready()
 
             if self.state == "playing":
@@ -181,4 +185,3 @@ class FlappyGestureGame:
 
         self.gesture.stop()
         pygame.quit()
-
