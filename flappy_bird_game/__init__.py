@@ -1,0 +1,2 @@
+"""Flappy Bird game package."""
+
