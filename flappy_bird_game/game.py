@@ -130,11 +130,11 @@ class FlappyGestureGame:
             pygame.draw.rect(self.screen, (32, 34, 45), preview_box)
             label = "Webcam unavailable"
         self.screen.blit(self.tiny_font.render(label, True, (230, 236, 244)), (preview_box.x, preview_box.bottom + 8))
-        guide = "Jump: pinch-release (default) or fist->open | Space fallback"
+        guide = "Jump: fist->open (default) | Pinch-release optional | Space fallback"
         self.screen.blit(self.tiny_font.render(guide, True, (245, 245, 245)), (12, self.cfg.screen_height - 26))
 
         if self.state == "ready":
-            self._draw_overlay("Flappy Bird Gesture", "Pinch-release to jump, open-hold to reset, or SPACE")
+            self._draw_overlay("Flappy Bird Gesture", "Fist->open to jump, open-hold to reset, or SPACE")
         if self.state == "game_over":
             self._draw_overlay("Game Over", f"Score {self.score} | Best {self.best} | Open-hold or SPACE to reset")
 

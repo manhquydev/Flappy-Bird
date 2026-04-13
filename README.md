@@ -48,8 +48,8 @@ python main.py
 
 ## Controls & Gesture Rules
 
-- Default gesture jump: pinch-release (thumb + index close -> open), stable 2 frames
-- Legacy gesture jump: fist (0-1 fingers) -> open hand (4-5 fingers), profile-dependent smoothing/debounce (`gesture_mode="fist_open"`)
+- Default gesture jump: fist (0-1 fingers) -> open hand (4-5 fingers), profile-dependent smoothing/debounce
+- Optional gesture jump: pinch-release (thumb + index close -> open) via `gesture_mode="pinch_release"`
 - Jump cooldown: 0.14s (`high_end`), 0.18s (`low_end`)
 - Game over reset: open hand hold 0.6s (or press Space)
 - Spacebar fallback: jump/start/reset without webcam

@@ -24,7 +24,7 @@ class GameConfig:
 @dataclass(frozen=True)
 class GestureConfig:
     playability_profile: str = "high_end"  # high_end | low_end
-    gesture_mode: str = "pinch_release"  # pinch_release | fist_open
+    gesture_mode: str = "fist_open"  # fist_open | pinch_release
     cam_width: int = 256
     cam_height: int = 192
     transition_frames: int = 3
